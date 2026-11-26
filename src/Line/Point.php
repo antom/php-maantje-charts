@@ -12,6 +12,7 @@ class Point
         public float $y,
         public ?string $color = null,
         public int $size = 10,
+        public ?string $title = null,
     ) {}
 
     public function render(float $x, float $y): string
@@ -26,7 +27,7 @@ class Point
                 cy: $y,
                 r: $this->size,
                 fill: $this->color,
-                title: $this->y
+                title: $this->title ?? $this->y,
             ),
         ]);
     }
